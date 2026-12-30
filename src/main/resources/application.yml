@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: llmgateway
+  datasource:
+    url: jdbc:postgresql://localhost:5438/llm_gateway
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  gateway:
+    cache:
+      similarity-threshold: 0.85
+      ttl-hours: 24
+    default-rpm-limit: 60
+    default-daily-budget-usd: 5.00
